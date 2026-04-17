@@ -1,0 +1,168 @@
+
+  {
+    "title": "O Cavaleiro das Trevas",
+    "description": "Batman enfrenta o Joker, um génio do crime que quer mergulhar Gotham no caos.",
+    "director": "Christopher Nolan",
+    "year": 2008,
+    "genre": "Ação / Policial",
+    "image": "https://image.tmdb.org/t/p/w500/qJ2tW6WMv3Zp1vQvKD4K1SzkSRg.jpg",
+    "video": "https://www.youtube.com/watch?v=EXeTwQWrcwY"
+  }
+
+
+
+
+
+
+  {
+    "title": "A Viagem de Chihiro",
+    "description": "Uma menina entra num mundo mágico governado por deuses e espíritos.",
+    "director": "Hayao Miyazaki",
+    "year": 2001,
+    "genre": "Animação / Fantasia",
+    "image": "https://image.tmdb.org/t/p/w500/39wmItSslv7XvCKI9K9Hvg9Iq93.jpg",
+    "video": "https://www.youtube.com/watch?v=ByXuk9QqQkk"
+  }
+
+
+
+
+
+
+
+  {
+    "title": "Pulp Fiction",
+    "description": "As vidas de dois assassinos, um pugilista e um gangster entrelaçam-se em quatro histórias.",
+    "director": "Quentin Tarantino",
+    "year": 1994,
+    "genre": "Crime / Drama",
+    "image": "https://image.tmdb.org/t/p/w500/d5iIl9h9btztp90Y0YhXzK0I3i9.jpg",
+    "video": "https://www.youtube.com/watch?v=s7EdQ4FqbhY"
+  }
+
+
+
+
+
+
+  {
+    "title": "O Senhor dos Anéis: A Sociedade do Anel",
+    "description": "Um hobbit recruta oito companheiros para destruir um anel mágico e salvar o mundo.",
+    "director": "Peter Jackson",
+    "year": 2001,
+    "genre": "Fantasia / Aventura",
+    "image": "https://image.tmdb.org/t/p/w500/6oom5QYvA1Ssqn9v9L91T69v6Bv.jpg",
+    "video": "https://www.youtube.com/watch?v=V75dMMIW2B4"
+  },
+  {
+    "title": "Matrix",
+    "description": "Um programador descobre que a realidade é uma simulação criada por máquinas.",
+    "director": "Lana Wachowski",
+    "year": 1999,
+    "genre": "Ficção Científica",
+    "image": "https://image.tmdb.org/t/p/w500/f89U3Y9L9unptJ7S6unVEfm6uYq.jpg",
+    "video": "https://www.youtube.com/watch?v=vKQi3bBA1y8"
+  }
+
+
+
+
+
+
+
+  {
+    "title": "Parasitas",
+    "description": "Uma família pobre infiltra-se na casa de uma família rica, levando a consequências inesperadas.",
+    "director": "Bong Joon-ho",
+    "year": 2019,
+    "genre": "Thriller / Drama",
+    "image": "https://image.tmdb.org/t/p/w500/7S96hS997Eq9v978pY6968mY99.jpg",
+    "video": "https://www.youtube.com/watch?v=SEUXfv87Wpk"
+  }
+
+
+
+
+
+
+
+
+  {
+    "title": "Gladiador",
+    "description": "Um general romano procura vingança contra o imperador corrupto que assassinou a sua família.",
+    "director": "Ridley Scott",
+    "year": 2000,
+    "genre": "Épico / Ação",
+    "image": "https://image.tmdb.org/t/p/w500/ty8TGRpSxcwa3z6oPqzwz08rNFF.jpg",
+    "video": "https://www.youtube.com/watch?v=ol67qo3WhJk"
+  }
+
+
+
+
+
+
+
+
+  {
+    "title": "O Rei Leão",
+    "description": "Um jovem leão foge do seu reino após a morte do pai, apenas para aprender o seu verdadeiro destino.",
+    "director": "Roger Allers",
+    "year": 1994,
+    "genre": "Animação / Aventura",
+    "image": "https://image.tmdb.org/t/p/w500/sKCr7teRQYm0BcvOn2D6F3mPXQ3.jpg",
+    "video": "https://www.youtube.com/watch?v=lFzVjeohZg4"
+  }
+
+
+
+
+
+
+
+
+  {
+    "title": "Inception",
+    "description": "Um ladrão que rouba segredos através dos sonhos recebe a tarefa inversa: plantar uma ideia.",
+    "director": "Christopher Nolan",
+    "year": 2010,
+    "genre": "Ficção Científica / Ação",
+    "image": "https://image.tmdb.org/t/p/w500/edv5bs1pXdfS7S1pA6jC9v87Q8a.jpg",
+    "video": "https://www.youtube.com/watch?v=YoHD9XEInc0"
+  }
+
+
+
+
+
+
+
+
+
+
+  {
+    "title": "Spider-Man: Através do Aranhaverso",
+    "description": "Miles Morales viaja pelo multiverso e encontra uma equipa de Pessoas-Aranha.",
+    "director": "Joaquim Dos Santos",
+    "year": 2023,
+    "genre": "Animação / Ação",
+    "image": "https://image.tmdb.org/t/p/w500/8Ibtz8A53N3m1fK4924y73v2n4I.jpg",
+    "video": "https://www.youtube.com/watch?v=shW9i6k8cB0"
+  }
+
+
+
+Apenas funciona um filme por vez.
+
+
+Colocar apenas um depois colocar outro para funcionar.
+
+
+http://localhost:3333/movies URL para funcionar.
+
+
+Para os endpoints de delete e put é necessario usar os ids dos filmes gerados. Colocando no final da URL.
+
+exemplo:  http://localhost:3333/movies/98
+
+Os endpoints de post e get funciona normalmente.

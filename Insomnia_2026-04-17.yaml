@@ -1,0 +1,124 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: My first collection
+meta:
+  id: wrk_bef0df73b8234bf081ae504437a8449c
+  created: 1776271410775
+  modified: 1776271410775
+  description: ""
+collection:
+  - url: http://Localhost:3333/movies
+    name: Postar Filme(POST)
+    meta:
+      id: req_c1b7e86508dc43fdb3a54759bc9294a2
+      created: 1776271410804
+      modified: 1776360428594
+      isPrivate: false
+      description: ""
+      sortKey: -1776271410805
+    method: POST
+    body:
+      mimeType: application/json
+      text: ""
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://Localhost:3333/movies
+    name: Listar Filmes(GET)
+    meta:
+      id: req_14a3db97d1d546469efac966f4766019
+      created: 1776272771812
+      modified: 1776272913403
+      isPrivate: false
+      description: ""
+      sortKey: -1776272771812
+    method: GET
+    headers:
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://Localhost:3333/movies/385
+    name: Editar Filmes(PUT)
+    meta:
+      id: req_927c544958d84975bd26f1022e075301
+      created: 1776272982430
+      modified: 1776360442030
+      isPrivate: false
+      description: ""
+      sortKey: -1776272982430
+    method: PUT
+    body:
+      mimeType: application/json
+      text: ""
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: http://Localhost:3333/movies/385
+    name: Deletar Filmes(DELETE)
+    meta:
+      id: req_032bbb66def7490d9b5357ea80a1a6ac
+      created: 1776273376731
+      modified: 1776357898027
+      isPrivate: false
+      description: ""
+      sortKey: -1776273376731
+    method: DELETE
+    headers:
+      - name: User-Agent
+        value: insomnia/12.5.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_d7ca0f6804b33ca77191615c43bd97d974b530ce
+    created: 1776271410793
+    modified: 1776271410793
+environments:
+  name: Base Environment
+  meta:
+    id: env_d7ca0f6804b33ca77191615c43bd97d974b530ce
+    created: 1776271410786
+    modified: 1776271410786
+    isPrivate: false
