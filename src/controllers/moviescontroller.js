@@ -1,81 +1,95 @@
-// Criamos uma lista (array)
-let movies = [];
+const Movie = require("../models/movie"); // Importamos o modelo criado
 
 class MoviesController {
-  // Função para LISTAR filmes (GET)
-  index(request, response) {
-    return response.json(movies);
-  }
-
-  // Função para CRIAR filmes (POST)
-  create(request, response) {
-    // Pegando dados e enviando para o corpo
-    const { title, description, director, year, genre, image, video } = request.body;
-
-    // Criando um objeto para o novo filme com um ID aleatório
-    const newMovie = {
-      id: Math.floor(Math.random() * 1000),
-      title,
-      description,
-      director,
-      year,
-      genre,
-      image,
-      video
-    };
-
-    // Adicionando em "movies"
-    movies.push(newMovie);
-
-    // Retornar o filme criado com o status 201
-    return response.status(201).json(newMovie);
-  }
-
-  // Função para ATUALIZAR filme (PUT)
-  update(request, response) {
-    const { id } = request.params; // Pegamos o ID pela URL
-    const { title, description, director, year, genre, image, video } = request.body; // Novos dados
-
-    // Procurar o filme na pela ID
-    const movieIndex = movies.findIndex(movie => movie.id === Number(id));
-
-    if (movieIndex === -1) {
-      return response.status(404).json({ message: "Filme não encontrado" });
+  
+  // Listar todos os filmes
+  async index(request, response) {
+    try {
+      const movies = await Movie.find(); // O find() sem nada traz TUDO do banco
+      return response.json(movies);
+    } catch (error) {
+      return response.status(500).json({ error: "Erro ao listar filmes" });
     }
-
-    // Atualizar os dados do filme naquela posição da lista
-   movies[movieIndex] = {
-  id: Number(id),
-  title: title || movies[movieIndex].title,
-  description: description || movies[movieIndex].description, // Novo
-  director: director || movies[movieIndex].director,
-  year: year || movies[movieIndex].year,
-  genre: genre || movies[movieIndex].genre, // Novo
-  image: image || movies[movieIndex].image, // Novo
-  video: video || movies[movieIndex].video   // Novo
-};
-
-    return response.json(movies[movieIndex]);
   }
 
-  // Função para DELETAR um filme
-  delete(request, response) {
-    const { id } = request.params;
+  // Criar um novo filme
+  async create(request, response) {
+    try {
+      const { title, description, director, year, genre, image, video } = request.body;
 
-    // Procuramos a posição do filme na lista
-    const movieIndex = movies.findIndex(movie => movie.id === Number(id));
+      // O Mongoose cria o documento e já gera o ID automático (ObjectId)
+      const newMovie = await Movie.create({
+        title,
+        description,
+        director,
+        year,
+        genre,
+        image,
+        video
+      });
 
-    if (movieIndex === -1) {
-      return response.status(404).json({ message: "Filme não encontrado" });
+      return response.status(201).json(newMovie);
+    } catch (error) {
+      return response.status(400).json({ error: "Erro ao cadastrar filme" });
     }
+  }
 
-    // Removemos o filme da lista usando o comando splice
-    movies.splice(movieIndex, 1);
+  // Atualizar um filme
+  async update(request, response) {
+    try {
+      const { id } = request.params;
+      const { title, description, director, year, genre, image, video } = request.body;
 
-    // Retornamos status 204 (Sucesso, mas sem conteúdo para exibir)
-    return response.status(204).send();
+      // O findByIdAndUpdate busca pelo ID e atualiza os campos enviados
+      // { new: true } faz com que o Mongoose retorne o filme já atualizado
+      const updatedMovie = await Movie.findByIdAndUpdate(
+        id, 
+        { title, description, director, year, genre, image, video },
+        { new: true } 
+      );
+
+      if (!updatedMovie) {
+        return response.status(404).json({ message: "Filme não encontrado" });
+      }
+
+      return response.json(updatedMovie);
+    } catch (error) {
+      return response.status(400).json({ error: "Erro ao atualizar filme" });
+    }
+  }
+
+  // Deletar um filme
+  async delete(request, response) {
+    try {
+      const { id } = request.params;
+
+      const deletedMovie = await Movie.findByIdAndDelete(id);
+
+      if (!deletedMovie) {
+        return response.status(404).json({ message: "Filme não encontrado" });
+      }
+
+      return response.status(204).send(); // 204 significa sucesso sem conteúdo
+    } catch (error) {
+      return response.status(400).json({ error: "Erro ao deletar filme" });
+    }
+  }
+
+  // Extra: Mostrar apenas UM filme
+  async show(request, response) {
+    try {
+      const { id } = request.params;
+      const movie = await Movie.findById(id);
+      
+      if (!movie) {
+        return response.status(404).json({ message: "Filme não encontrado" });
+      }
+
+      return response.json(movie);
+    } catch (error) {
+      return response.status(400).json({ error: "ID inválido" });
+    }
   }
 }
 
-// Exportamos o Controller para que as Rotas possam usá-lo
 module.exports = MoviesController;

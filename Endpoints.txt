@@ -166,3 +166,8 @@ Para os endpoints de delete e put é necessario usar os ids dos filmes gerados. 
 exemplo:  http://localhost:3333/movies/98
 
 Os endpoints de post e get funciona normalmente.
+
+
+Agora com as melhorias de automatização e o banco de dados MongoDB Atlas,
+Os filmes ficam salvos automaticamente. Sem a necessidade de ficar adicionando-os
+toda hora depois que fechar o servidor.
